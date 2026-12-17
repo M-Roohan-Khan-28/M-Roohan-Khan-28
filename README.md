@@ -44,6 +44,16 @@ I am open to **freelance RTL development, simulation debugging, and self-checkin
 
 <sub>Tools are listed as part of my workspace and learning workflow. Each project documents the simulator actually used and its measured results.</sub>
 
+## IMPLEMENTATION AND TRACE STUDIES
+
+| Study | Measured result | Design trade-off |
+| --- | --- | --- |
+| [8-bit ALU on SKY130 and Cyclone IV E](https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification/blob/d85fdd06a19603dbf79a3371f76c2c80b7b9904c/study/README.md) | 4.09% less mapped cell area and 116.2 ps more slow-corner slack after signal routing | The separate FPGA fit saved 9 logic elements but reduced setup margin by 203 ps. |
+| [Two-way cache reset policy](https://github.com/M-Roohan-Khan-28/Two-Way-Cache-RTL/blob/ba7856b13a0aeb74aa92dc1cc8cf6746124096ec/study/README.md) | 19.15% less mapped cell area with 1,639 RTL comparisons per version | Clearing only valid bits leaves old data in storage. This option is unsuitable for secure erasure. |
+| [RV32I transaction accounting](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/2caeda7348ac34550b9d0a1dc37d7c26cf252775/tools/trace_review/README.md) | 105 CPU requests across 16 saved traces, with 99 terminal responses and 6 reset cancellations | Offline public-pin analysis checks ordering and stalls within a single-outstanding interface. |
+
+These studies use specific libraries, timing assumptions and virtual FPGA pins. Physical signoff and board testing remain open.
+
 ## SELECTED WORK
 
 | Project | What to explore |
@@ -69,7 +79,7 @@ I am open to **freelance RTL development, simulation debugging, and self-checkin
 
 ## CURRENT DIRECTION
 
-The bounded deterministic UVM/SVA milestones, including APB and AXI4-Lite, are complete with published source locks, assertion and fault controls, measured traces and reproduction instructions. I am continuing to develop my verification skills. Licensed functional coverage, constrained randomization, broader protocol/ISA qualification and target-specific implementation remain separate future work; they are not implied by these simulation results.
+I am comparing implementation choices against measured area, timing and verification results. My next verification goals are licensed functional coverage, constrained randomization and broader protocol and ISA checks.
 
 ## GITHUB ACTIVITY
 

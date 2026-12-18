@@ -44,6 +44,17 @@ I am open to **freelance RTL development, simulation debugging, and self-checkin
 
 <sub>Tools are listed as part of my workspace and learning workflow. Each project documents the simulator actually used and its measured results.</sub>
 
+## IMPLEMENTATION AND TRACE STUDIES
+
+| Study | Measured result | Design trade-off |
+| --- | --- | --- |
+| [8-bit ALU on SKY130 and Cyclone IV E](https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification/blob/d85fdd06a19603dbf79a3371f76c2c80b7b9904c/study/README.md) | 4.09% less mapped cell area and 116.2 ps more slow-corner slack after signal routing | The separate FPGA fit saved 9 logic elements but reduced setup margin by 203 ps. |
+| [Two-way cache timing](https://github.com/M-Roohan-Khan-28/Two-Way-Cache-RTL/blob/f1fd3ce711c1e363ebd69d4be2ac4b1be613f824/study/TIMING.md) | With stronger drivers the valid-bit design used 18.56% less SKY130 cell area. Four mapped variants passed 1,639 checks each. | Invalidating an entry retains the old tag and data until overwritten. |
+| [APB RAM reset and fanout](https://github.com/M-Roohan-Khan-28/APB-Interface-Verification/blob/74ceae3dd299c691373cdac82178e3e167556639/study/TIMING.md) | Both buffered designs met a 10 ns pre-layout target at three SKY130 corners. Valid-bit reset used 11.28% less cell area. | The smaller design retained old data and gave up 0.377 ns of worst setup margin. |
+| [RV32I transaction accounting](https://github.com/M-Roohan-Khan-28/RV32I-AXI4-Lite-SoC/blob/2caeda7348ac34550b9d0a1dc37d7c26cf252775/tools/trace_review/README.md) | 105 CPU requests across 16 saved traces, with 99 terminal responses and 6 reset cancellations | Offline public-pin analysis checks ordering and stalls within a single-outstanding interface. |
+
+These studies use specific libraries, timing assumptions and virtual FPGA pins. Physical signoff and board testing remain open.
+
 ## SELECTED WORK
 
 | Project | What to explore |
@@ -69,7 +80,7 @@ I am open to **freelance RTL development, simulation debugging, and self-checkin
 
 ## CURRENT DIRECTION
 
-The bounded deterministic UVM/SVA milestones, including APB and AXI4-Lite, are complete with published source locks, assertion and fault controls, measured traces and reproduction instructions. I am continuing to develop my verification skills. Licensed functional coverage, constrained randomization, broader protocol/ISA qualification and target-specific implementation remain separate future work; they are not implied by these simulation results.
+I am comparing implementation choices against measured area, timing and verification results. My next verification goals are licensed functional coverage, constrained randomization and broader protocol and ISA checks.
 
 ## GITHUB ACTIVITY
 
